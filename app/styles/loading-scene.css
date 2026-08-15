@@ -1,0 +1,109 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-clash: '';
+    --font-cabinet: '';
+  }
+}
+
+@layer components {
+  .scene-container {
+    @apply relative min-h-screen overflow-hidden;
+  }
+
+  .content-wrapper {
+    @apply relative z-20 flex flex-col items-center justify-center min-h-screen p-8;
+    background: rgba(0, 0, 0, 0.3);
+  }
+
+  .section-content {
+    @apply text-center max-w-7xl mx-auto;
+  }
+
+  .title {
+    @apply font-bold tracking-tight leading-none mb-4;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    letter-spacing: -0.03em;
+    background: linear-gradient(to bottom, #FFFFFF 0%, #E0E0E0 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .subtitle {
+    @apply text-2xl md:text-4xl tracking-wide;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background: linear-gradient(to bottom, #FFFFFF 0%, #A0A0A0 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .scroll-indicator {
+    @apply absolute bottom-8 left-1/2 -translate-x-1/2
+           flex flex-col items-center gap-2
+           text-white/40 text-sm uppercase tracking-[0.2em];
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+  }
+
+  .scroll-arrow {
+    @apply text-2xl text-white/60;
+  }
+
+  .redirect-message {
+    @apply text-center text-white/80 text-xl flex flex-col items-center gap-4;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+  }
+
+  .loading-spinner {
+    @apply w-8 h-8 border-4 border-white/20 border-t-white rounded-full;
+    animation: spin 1s linear infinite;
+  }
+
+  @keyframes spin {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .skip-button {
+    position: fixed;
+    top: 2rem;
+    right: 2rem;
+    padding: 0.5rem 1.5rem;
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 2rem;
+    color: white;
+    font-size: 0.9rem;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+    z-index: 100;
+    cursor: pointer;
+  }
+
+  .skip-button:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+  }
+}
+
+@media (max-width: 768px) {
+  .title {
+    @apply text-5xl;
+    letter-spacing: -0.01em;
+  }
+  
+  .subtitle {
+    @apply text-xl;
+    letter-spacing: 0.05em;
+  }
+}
