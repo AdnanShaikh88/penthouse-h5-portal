@@ -70,8 +70,8 @@ This section explains a brief code overview of main pages and components
 
 1. **Clone & Navigate**
    ```bash
-   git clone https://github.com/sreehariX/h5-nextjs-frontend.git
-   cd h5-nextjs-frontend
+   git clone https://github.com/AdnanShaikh88/penthouse-h5-portal.git
+   cd penthouse-h5-portal
    ```
 
 2. **Install Dependencies**
